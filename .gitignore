@@ -1,0 +1,63 @@
+# 1. Create .gitignore
+cat > .gitignore << 'EOF'
+/node_modules
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+.env
+.env.backup
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/.idea
+/.vscode
+Thumbs.db
+desktop.ini
+/storage/app/temp/*
+!/storage/app/temp/.gitkeep
+.DS_Store
+EOF
+
+# 2. Create README.md
+cat > README.md << 'EOF'
+# 🎉 RefrigAir Expo 2026 - Badge Printing System
+
+Sistema completo de gestión de visitantes con impresión automática de badges.
+
+## 🌟 Features
+
+- ✅ Inscription en ligne visiteurs
+- ✅ Email automatique avec QR Code  
+- ✅ Borne interactive (Kiosk) avec scanner QR
+- ✅ Impression automatique badges thermiques (70mm x 40mm)
+- ✅ Dashboard admin avec statistiques
+- ✅ Export CSV/PDF
+
+## 🚀 Installation
+```bash
+git clone https://github.com/Moujib2001/Badge.git
+cd Badge
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan serve
+```
+
+## 📱 URLs
+
+- Registration: `/visiteurs/inscription`
+- Kiosk: `/kiosk`
+- Dashboard: `/dashboard`
+
+## 🖨️ Hardware Requirements
+
+- Thermal Printer ESC/POS (70mm x 40mm)
+- Android Tablet
+- USB/Network connection
+
+**Made with ❤️ for RefrigAir Expo 2026** 🎉
+EOF

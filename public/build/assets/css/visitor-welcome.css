@@ -1,0 +1,730 @@
+/* ============================================
+   RefrigAir Expo 2026 - Visitor Welcome Email
+   CSS Stylesheet
+   ============================================ */
+
+/* === RESET & BASE STYLES === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* === EMAIL WRAPPER === */
+.email-wrapper {
+    max-width: 650px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === HEADER SECTION === */
+.email-header {
+    background: linear-gradient(135deg, #0c8854 0%, #8cc14f 100%);
+    padding: 50px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.email-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.email-header h1 {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.email-header p {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+/* === WELCOME BADGE === */
+.badge-container {
+    text-align: center;
+}
+
+.welcome-badge {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+    font-size: 18px;
+    margin: 20px 0;
+    box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* === MAIN CONTENT === */
+.email-content {
+    padding: 40px 30px;
+}
+
+.greeting {
+    font-size: 26px;
+    color: #2d3748;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.visitor-name {
+    background: linear-gradient(135deg, #0c8854 0%, #8cc14f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.message {
+    font-size: 16px;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* === COUNTDOWN TIMER === */
+.countdown-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 30px 0;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+}
+
+.countdown-title {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.time-unit {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 90px;
+    transition: all 0.3s ease;
+}
+
+.time-unit:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.time-number {
+    font-size: 36px;
+    font-weight: 700;
+    color: #ffffff;
+    display: block;
+    line-height: 1;
+}
+
+.time-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+/* === QR CODE SECTION === */
+.qr-section {
+    background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    margin: 30px 0;
+    border: 3px dashed #0c8854;
+}
+
+.qr-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.qr-title {
+    font-size: 22px;
+    color: #2d3748;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.qr-subtitle {
+    font-size: 15px;
+    color: #718096;
+    margin-bottom: 25px;
+}
+
+.qr-code-box {
+    display: inline-block;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.qr-code-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.qr-attached-label {
+    font-size: 14px;
+    color: #718096;
+    margin-bottom: 10px;
+}
+
+.qr-attachment-icon {
+    font-size: 48px;
+    margin: 0;
+}
+
+.qr-filename {
+    font-size: 13px;
+    color: #a0aec0;
+    margin-top: 10px;
+}
+
+.qr-note {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 14px;
+    color: #856404;
+}
+
+/* === EVENT DETAILS === */
+.event-details {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin: 30px 0;
+    border: 2px solid #e2e8f0;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.detail-item:last-child {
+    margin-bottom: 0;
+}
+
+.detail-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.detail-icon {
+    font-size: 32px;
+    margin-right: 20px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0c8854 0%, #8cc14f 100%);
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.detail-content {
+    flex: 1;
+}
+
+.detail-label {
+    font-size: 13px;
+    color: #718096;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    font-size: 18px;
+    color: #2d3748;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.detail-sublabel {
+    font-size: 14px;
+    color: #718096;
+    font-weight: 400;
+}
+
+/* === ACTION BUTTONS === */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    gap: 10px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0c8854 0%, #8cc14f 100%);
+    color: white;
+    box-shadow: 0 10px 30px rgba(12, 136, 84, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(12, 136, 84, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: #0c8854;
+    border: 2px solid #0c8854;
+}
+
+.btn-secondary:hover {
+    background: #0c8854;
+    color: white;
+}
+
+/* === TIPS SECTION === */
+.tips-section {
+    background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 30px 0;
+}
+
+.tips-title {
+    font-size: 22px;
+    color: #2d3748;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tip-item {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: start;
+    gap: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.tip-item:last-child {
+    margin-bottom: 0;
+}
+
+.tip-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.tip-number {
+    background: linear-gradient(135deg, #0c8854 0%, #8cc14f 100%);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.tip-text {
+    color: #4a5568;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* === ADDITIONAL INFO === */
+.additional-info {
+    background: #f7fafc;
+    border-left: 4px solid #0c8854;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 30px;
+}
+
+.additional-info-title {
+    color: #2d3748;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.additional-info-list {
+    color: #4a5568;
+    margin-left: 20px;
+    line-height: 1.8;
+}
+
+.additional-info-list li {
+    margin-bottom: 8px;
+}
+
+/* === FOOTER === */
+.email-footer {
+    background: #2d3748;
+    padding: 40px 30px;
+    text-align: center;
+    color: #a0aec0;
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.footer-text {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.social-link {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background: #0c8854;
+    transform: translateY(-3px);
+}
+
+.footer-contact {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-contact-title {
+    margin-bottom: 10px;
+}
+
+.footer-contact-details {
+    line-height: 2;
+}
+
+.footer-contact a {
+    color: #8cc14f;
+    text-decoration: none;
+}
+
+.footer-contact a:hover {
+    text-decoration: underline;
+}
+
+.footer-copyright {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #718096;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .email-header h1 {
+        font-size: 24px;
+    }
+
+    .email-header p {
+        font-size: 14px;
+    }
+
+    .email-content {
+        padding: 30px 20px;
+    }
+
+    .greeting {
+        font-size: 22px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+
+    .countdown-timer {
+        gap: 10px;
+    }
+
+    .time-unit {
+        min-width: 70px;
+        padding: 15px 10px;
+    }
+
+    .time-number {
+        font-size: 28px;
+    }
+
+    .time-label {
+        font-size: 11px;
+    }
+
+    .qr-section {
+        padding: 30px 20px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .detail-item {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .detail-icon {
+        margin: 0 0 15px 0;
+    }
+
+    .tips-section {
+        padding: 20px;
+    }
+
+    .tip-item {
+        padding: 12px 15px;
+    }
+
+    .social-links {
+        gap: 10px;
+    }
+
+    .social-link {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+}
+
+/* === TABLET DESIGN === */
+@media (min-width: 601px) and (max-width: 900px) {
+    .email-content {
+        padding: 35px 25px;
+    }
+
+    .time-unit {
+        min-width: 80px;
+    }
+
+    .detail-item {
+        padding: 18px;
+    }
+}
+
+/* === PRINT STYLES === */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .email-wrapper {
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .action-buttons,
+    .countdown-section {
+        display: none;
+    }
+
+    .email-header,
+    .email-content,
+    .email-footer {
+        page-break-inside: avoid;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+}
+
+/* === DARK MODE SUPPORT (Optional) === */
+@media (prefers-color-scheme: dark) {
+    /* Add dark mode styles if needed */
+}
+
+/* === ACCESSIBILITY === */
+.btn:focus,
+.social-link:focus {
+    outline: 3px solid #0c8854;
+    outline-offset: 3px;
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animation classes for JavaScript */
+.animated {
+    animation-duration: 0.6s;
+    animation-fill-mode: both;
+}
+
+.fade-in {
+    animation-name: fadeIn;
+}
+
+.slide-in-left {
+    animation-name: slideInLeft;
+}
+
+.slide-in-right {
+    animation-name: slideInRight;
+}
