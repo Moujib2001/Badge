@@ -6,30 +6,26 @@ use App\Models\Visitor;
 use Illuminate\Http\Request;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 use Barryvdh\DomPDF\Facade\Pdf;
-use Mike42\Escpos\PrintConnectors\NetworkPrintConnector;
-use Mike42\Escpos\PrintConnectors\FilePrintConnector;
-use Mike42\Escpos\Printer;
-use Mike42\Escpos\EscposImage;
 
 class BadgePrintController extends Controller
 {
     /**
      * Configuration du printer
      */
-    private $printerIp = '192.168.1.100'; // IP de la borne/printer
+    private $printerName = 'USB001'; // Change selon ton imprimante Windows
+    private $printerIp = '192.168.1.100';
     private $printerPort = 9100;
 
     /**
-     * Afficher le badge en HTML (preview)
+     * Afficher le badge preview
      */
     public function preview(Visitor $visitor)
     {
-        $qrCode = $this->generateQRCode($visitor->qr_code);
+        $qrCode = $this->generateQRCodeBase64($visitor->qr_code);
         
         return view('badges.preview', [
             'visitor' => $visitor,
-            'qrCode' => $qrCode,
-            'badgeNumber' => str_pad($visitor->id, 6, '0', STR_PAD_LEFT)
+            'qrCode' => $qrCode
         ]);
     }
 
@@ -61,8 +57,8 @@ class BadgePrintController extends Controller
                 ]);
             }
 
-            // Imprimer le badge
-            $this->printBadge($visitor);
+            // Imprimer le badge (simulation si pas d'imprimante)
+            $printResult = $this->printBadge($visitor);
 
             return response()->json([
                 'success' => true,
@@ -86,91 +82,98 @@ class BadgePrintController extends Controller
     }
 
     /**
-     * Imprimer le badge sur thermal printer
+     * Imprimer le badge (SIMULATION MODE pour test sans imprimante)
      */
     private function printBadge(Visitor $visitor)
     {
         try {
-            // Connexion au printer (via réseau ou USB)
-            // Option 1: Network printer
-            // $connector = new NetworkPrintConnector($this->printerIp, $this->printerPort);
+            // MODE SIMULATION - À activer pour tests sans imprimante
+            \Log::info('=== SIMULATION IMPRESSION BADGE ===', [
+                'visitor_id' => $visitor->id,
+                'name' => $visitor->first_name . ' ' . $visitor->last_name,
+                'company' => $visitor->company_name,
+                'qr_code' => $visitor->qr_code,
+                'timestamp' => now()->toDateTimeString()
+            ]);
+
+            // Simuler délai d'impression
+            sleep(1);
+
+            return true;
+
+            /* 
+            // DÉCOMMENTER QUAND IMPRIMANTE CONNECTÉE:
             
-            // Option 2: USB/Serial (pour Android)
-            $connector = new FilePrintConnector("/dev/usb/lp0"); // Adapter selon votre config
+            // Pour Windows USB Printer
+            use Mike42\Escpos\PrintConnectors\WindowsPrintConnector;
+            use Mike42\Escpos\Printer;
+            use Mike42\Escpos\EscposImage;
             
+            $connector = new WindowsPrintConnector($this->printerName);
             $printer = new Printer($connector);
 
-            // Configuration du badge
+            // Configuration
             $badgeNumber = str_pad($visitor->id, 6, '0', STR_PAD_LEFT);
             $fullName = $visitor->first_name . ' ' . $visitor->last_name;
             $company = $visitor->company_name ?? 'N/A';
             $type = $visitor->visitor_type ?? 'Visiteur';
 
-            // === HEADER ===
+            // Header
             $printer->setJustification(Printer::JUSTIFY_CENTER);
             $printer->setEmphasis(true);
             $printer->setTextSize(2, 1);
-            $printer->text("REFRIGAIR EXPO 2027\n");
+            $printer->text("REFRIGAIR EXPO 2026\n");
             $printer->setTextSize(1, 1);
             $printer->setEmphasis(false);
-            $printer->text("16-18 Fevrier 2027 - OFEC\n");
+            $printer->text("10-13 Avril 2027 - Casablanca\n");
             $printer->text(str_repeat("-", 32) . "\n");
             $printer->feed(1);
 
-            // === VISITOR INFO ===
+            // Visitor Info
             $printer->setJustification(Printer::JUSTIFY_LEFT);
             $printer->setEmphasis(true);
             $printer->setTextSize(2, 1);
-            
-            // Nom (max 16 caractères par ligne en mode large)
             $this->printWrappedText($printer, $fullName, 16);
             $printer->feed(1);
 
             $printer->setTextSize(1, 1);
             $printer->setEmphasis(false);
-            
-            // Entreprise
             $printer->text("Entreprise:\n");
             $printer->setEmphasis(true);
             $this->printWrappedText($printer, $company, 32);
             $printer->setEmphasis(false);
             $printer->feed(1);
 
-            // Type de visiteur
             $printer->text("Type: ");
             $printer->setEmphasis(true);
             $printer->text($type . "\n");
             $printer->setEmphasis(false);
             $printer->feed(1);
 
-            // === QR CODE ===
+            // QR Code
             $printer->setJustification(Printer::JUSTIFY_CENTER);
             $printer->text(str_repeat("-", 32) . "\n");
             
-            // Générer et imprimer le QR Code
             $qrCodePath = $this->generateQRCodeImage($visitor->qr_code);
             if (file_exists($qrCodePath)) {
                 $qrImage = EscposImage::load($qrCodePath);
                 $printer->bitImage($qrImage);
-                unlink($qrCodePath); // Nettoyer le fichier temporaire
+                unlink($qrCodePath);
             }
             
             $printer->feed(1);
 
-            // === FOOTER ===
+            // Footer
             $printer->setJustification(Printer::JUSTIFY_CENTER);
             $printer->text(str_repeat("-", 32) . "\n");
             $printer->text("Badge N° " . $badgeNumber . "\n");
             $printer->text("www.refrigairexpo.com\n");
             $printer->feed(3);
-
-            // Couper le papier
             $printer->cut();
-
-            // Fermer la connexion
             $printer->close();
 
             return true;
+            */
 
         } catch (\Exception $e) {
             \Log::error('Erreur ESC/POS: ' . $e->getMessage());
@@ -179,27 +182,25 @@ class BadgePrintController extends Controller
     }
 
     /**
-     * Imprimer du texte avec retour à la ligne automatique
+     * Wrapper pour texte long
      */
-    private function printWrappedText(Printer $printer, string $text, int $maxLength)
+    private function printWrappedText($printer, string $text, int $maxLength)
     {
         $lines = wordwrap($text, $maxLength, "\n", true);
         $printer->text($lines . "\n");
     }
 
     /**
-     * Générer QR Code comme image temporaire
+     * Générer QR Code image temporaire
      */
     private function generateQRCodeImage(string $data): string
     {
         $tempPath = storage_path('app/temp/qr_' . md5($data) . '.png');
         
-        // Créer le dossier si nécessaire
         if (!file_exists(dirname($tempPath))) {
             mkdir(dirname($tempPath), 0777, true);
         }
 
-        // Générer le QR code
         QrCode::format('png')
             ->size(200)
             ->margin(1)
@@ -210,9 +211,9 @@ class BadgePrintController extends Controller
     }
 
     /**
-     * Générer QR Code en base64 pour preview
+     * Générer QR Code en base64
      */
-    private function generateQRCode(string $data): string
+    private function generateQRCodeBase64(string $data): string
     {
         return base64_encode(
             QrCode::format('png')
@@ -228,15 +229,17 @@ class BadgePrintController extends Controller
      */
     public function downloadPdf(Visitor $visitor)
     {
-        $qrCode = $this->generateQRCode($visitor->qr_code);
+        $qrCode = $this->generateQRCodeBase64($visitor->qr_code);
+        $badgeNumber = str_pad($visitor->id, 6, '0', STR_PAD_LEFT);
         
-        $pdf = Pdf::loadView('badges.pdf', [
+        $pdf = Pdf::loadView('badges.template', [
             'visitor' => $visitor,
             'qrCode' => $qrCode,
-            'badgeNumber' => str_pad($visitor->id, 6, '0', STR_PAD_LEFT)
+            'badgeNumber' => $badgeNumber
         ]);
 
-        $pdf->setPaper([0, 0, 198.43, 113.39], 'landscape'); // 70mm x 40mm en points
+        // 70mm x 40mm en points (1mm = 2.83465 points)
+        $pdf->setPaper([0, 0, 198.43, 113.39], 'landscape');
 
         return $pdf->download('badge_' . $visitor->id . '.pdf');
     }
@@ -247,22 +250,19 @@ class BadgePrintController extends Controller
     public function testPrint()
     {
         try {
-            $connector = new FilePrintConnector("/dev/usb/lp0");
-            $printer = new Printer($connector);
-
-            $printer->setJustification(Printer::JUSTIFY_CENTER);
-            $printer->setTextSize(2, 2);
-            $printer->text("TEST IMPRESSION\n");
-            $printer->setTextSize(1, 1);
-            $printer->text("RefrigAir Expo 2027\n");
-            $printer->text("16-18 Fevrier 2027 - OFEC\n");
-            $printer->feed(3);
-            $printer->cut();
-            $printer->close();
+            \Log::info('=== TEST IMPRESSION ===', [
+                'timestamp' => now()->toDateTimeString(),
+                'printer' => $this->printerName
+            ]);
 
             return response()->json([
                 'success' => true,
-                'message' => 'Test d\'impression réussi'
+                'message' => 'Test d\'impression réussi (mode simulation)',
+                'info' => [
+                    'printer_name' => $this->printerName,
+                    'mode' => 'simulation',
+                    'note' => 'Décommenter le code dans printBadge() pour utiliser l\'imprimante réelle'
+                ]
             ]);
 
         } catch (\Exception $e) {
