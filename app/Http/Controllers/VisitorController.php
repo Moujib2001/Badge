@@ -7,6 +7,7 @@ use App\Models\Visitor;
 use App\Mail\VisitorWelcomeMail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class VisitorController extends Controller
@@ -28,7 +29,7 @@ class VisitorController extends Controller
             // Créer le visiteur
             $visitor = Visitor::create($request->validated());
 
-            // Générer le QR code (image PNG) en tant que données brutes
+            // Générer le QR code (image PNG)
             $qrCodeData = QrCode::format('png')
                 ->size(300)
                 ->margin(1)
@@ -38,23 +39,35 @@ class VisitorController extends Controller
             // Convertir en chaîne si nécessaire
             $qrCode = is_string($qrCodeData) ? $qrCodeData : (string) $qrCodeData;
 
-            // Envoyer l'email avec le QR code
-            Mail::to($visitor->email)->send(new VisitorWelcomeMail($visitor, $qrCode));
+            // Envoyer l'email avec le QR code depuis expo@smart-events.ma
+            try {
+                Mail::to($visitor->email)
+                    ->send(new VisitorWelcomeMail($visitor, $qrCode));
+                
+                Log::info('Email envoyé avec succès à: ' . $visitor->email);
+            } catch (\Exception $mailError) {
+                Log::error('Erreur envoi email: ' . $mailError->getMessage());
+                Log::error('Mail trace: ' . $mailError->getTraceAsString());
+                // Continue même si l'email échoue
+            }
 
+            // Rediriger vers la page de succès avec les données
             return redirect()
                 ->route('visitors.success')
-                ->with('success', 'Votre inscription a été enregistrée avec succès ! Vérifiez votre email pour votre QR code.')
-                ->with('visitor', $visitor)
-                ->with('qr_code', $qrCode);
+                ->with([
+                    'success' => 'Inscription réussie ! Vérifiez votre email.',
+                    'visitor' => $visitor,
+                    'qr_code_base64' => base64_encode($qrCode), // Pour affichage
+                    'qr_code' => $qrCode // Pour download
+                ]);
 
         } catch (\Exception $e) {
-            // Logger l'erreur pour le débogage
-            \Log::error('Erreur lors de l\'inscription du visiteur: ' . $e->getMessage());
-            \Log::error('Stack trace: ' . $e->getTraceAsString());
+            Log::error('Erreur inscription visiteur: ' . $e->getMessage());
+            Log::error('Stack trace: ' . $e->getTraceAsString());
             
             return back()
                 ->withInput()
-                ->with('error', 'Une erreur est survenue lors de l\'inscription. Veuillez réessayer. Erreur: ' . $e->getMessage());
+                ->with('error', 'Une erreur est survenue. Veuillez réessayer.');
         }
     }
 
@@ -63,11 +76,18 @@ class VisitorController extends Controller
      */
     public function success()
     {
+        // Vérifier qu'il y a des données de visiteur
+        if (!session()->has('visitor')) {
+            return redirect()
+                ->route('visitors.create')
+                ->with('error', 'Session expirée. Veuillez vous réinscrire.');
+        }
+
         return view('visitors.success');
     }
 
     /**
-     * Afficher le scanner QR
+     * Scanner QR code
      */
     public function scanner()
     {
@@ -75,7 +95,7 @@ class VisitorController extends Controller
     }
 
     /**
-     * Vérifier le QR code
+     * Vérifier un QR code
      */
     public function verify(Request $request)
     {
@@ -92,6 +112,7 @@ class VisitorController extends Controller
             ], 404);
         }
 
+        // Marquer comme enregistré si pas déjà fait
         if (!$visitor->checked_in) {
             $visitor->update([
                 'checked_in' => true,
@@ -101,6 +122,7 @@ class VisitorController extends Controller
 
         return response()->json([
             'success' => true,
+            'message' => 'Visiteur vérifié avec succès !',
             'visitor' => [
                 'qr_code' => $visitor->qr_code,
                 'full_name' => $visitor->first_name . ' ' . $visitor->last_name,

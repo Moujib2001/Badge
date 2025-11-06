@@ -22,92 +22,76 @@
             height: 40mm;
             margin: 0;
             padding: 0;
+            background: white;
         }
 
         .badge {
             width: 70mm;
             height: 40mm;
-            padding: 3mm;
-            background: white;
+            padding: 4mm;
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .badge-header {
-            text-align: center;
-            border-bottom: 1px solid #000;
-            padding-bottom: 2mm;
-            margin-bottom: 2mm;
-        }
-
-        .event-title {
-            font-size: 10pt;
-            font-weight: bold;
-            margin-bottom: 1mm;
-        }
-
-        .event-subtitle {
-            font-size: 7pt;
-            color: #333;
-        }
-
-        .badge-content {
-            display: flex;
-            justify-content: space-between;
             align-items: center;
-            flex: 1;
+            justify-content: space-between;
+            gap: 3mm;
         }
 
+        /* Left side - Visitor Info */
         .visitor-info {
             flex: 1;
-            padding-right: 2mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
         }
 
         .visitor-name {
-            font-size: 11pt;
+            font-size: 12pt;
             font-weight: bold;
-            margin-bottom: 1mm;
+            margin-bottom: 2mm;
             line-height: 1.2;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .visitor-company {
-            font-size: 8pt;
+            font-size: 9pt;
             color: #333;
-            margin-bottom: 1mm;
+            margin-bottom: 2mm;
+            line-height: 1.2;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .visitor-type {
-            font-size: 7pt;
-            padding: 1mm 2mm;
+            font-size: 8pt;
+            padding: 1.5mm 3mm;
             background: #000;
             color: white;
             display: inline-block;
             border-radius: 2mm;
+            max-width: fit-content;
         }
 
+        /* Right side - QR Code */
         .qr-section {
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .qr-code {
-            width: 25mm;
-            height: 25mm;
+            width: 30mm;
+            height: 30mm;
+            border: 1px solid #ddd;
+            padding: 1mm;
+            background: white;
         }
 
         .qr-code img {
             width: 100%;
             height: 100%;
-        }
-
-        .badge-footer {
-            text-align: center;
-            border-top: 1px solid #000;
-            padding-top: 1mm;
-            font-size: 6pt;
-            color: #666;
+            display: block;
         }
 
         @media print {
@@ -123,33 +107,24 @@
 </head>
 <body>
     <div class="badge">
-        <div class="badge-header">
-            <div class="event-title">REFRIGAIR EXPO 2026</div>
-            <div class="event-subtitle">10-13 Avril 2027 • Casablanca</div>
-        </div>
-
-        <div class="badge-content">
-            <div class="visitor-info">
-                <div class="visitor-name">
-                    {{ $visitor->first_name }} {{ $visitor->last_name }}
-                </div>
-                <div class="visitor-company">
-                    {{ $visitor->company_name ?? 'N/A' }}
-                </div>
-                <div class="visitor-type">
-                    {{ $visitor->visitor_type ?? 'Visiteur' }}
-                </div>
+        <!-- Left: Visitor Information -->
+        <div class="visitor-info">
+            <div class="visitor-name">
+                {{ $visitor->first_name }} {{ $visitor->last_name }}
             </div>
-
-            <div class="qr-section">
-                <div class="qr-code">
-                    <img src="data:image/png;base64,{{ $qrCode }}" alt="QR Code">
-                </div>
+            <div class="visitor-company">
+                {{ $visitor->company_name ?? 'N/A' }}
+            </div>
+            <div class="visitor-type">
+                {{ $visitor->visitor_type ?? 'Visiteur' }}
             </div>
         </div>
 
-        <div class="badge-footer">
-            Badge N° {{ $badgeNumber }} • www.refrigairexpo.com
+        <!-- Right: QR Code -->
+        <div class="qr-section">
+            <div class="qr-code">
+                <img src="data:image/png;base64,{{ $qrCode }}" alt="QR Code">
+            </div>
         </div>
     </div>
 </body>

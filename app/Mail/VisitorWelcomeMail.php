@@ -5,6 +5,7 @@ namespace App\Mail;
 use App\Models\Visitor;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -27,17 +28,18 @@ class VisitorWelcomeMail extends Mailable
     }
 
     /**
-     * Define the email subject.
+     * Get the message envelope.
      */
     public function envelope(): Envelope
     {
         return new Envelope(
+            from: new Address('expo@smart-events.ma', 'RefrigAir Expo 2027'),
             subject: 'Bienvenue au RefrigAir Expo 2027 !',
         );
     }
 
     /**
-     * Define the email content.
+     * Get the message content definition.
      */
     public function content(): Content
     {
@@ -51,7 +53,7 @@ class VisitorWelcomeMail extends Mailable
     }
 
     /**
-     * Attach the QR code as a file.
+     * Get the attachments for the message.
      */
     public function attachments(): array
     {

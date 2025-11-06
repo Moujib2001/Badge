@@ -4,207 +4,179 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bienvenue au RefrigAir Expo 2027</title>
-    <link rel="stylesheet" href="{{ asset('css/visitor-welcome.css') }}">
 </head>
-<body>
-    <div class="email-wrapper">
-        <!-- Header -->
-        <div class="email-header">
-            <h1>🎉 RefrigAir Expo 2027</h1>
-            <p>Le rendez-vous incontournable des professionnels du froid et de la climatisation</p>
-        </div>
+<body style="margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; background-color: #f4f7fa;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f4f7fa; padding: 40px 20px;">
+        <tr>
+            <td align="center">
+                <table width="600" cellpadding="0" cellspacing="0" border="0" style="background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    
+                    <!-- Header -->
+                    <tr>
+                        <td style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 40px 30px; text-align: center;">
+                            <h1 style="margin: 0; color: #ffffff; font-size: 32px; font-weight: bold;">🎉 RefrigAir Expo 2027</h1>
+                            <p style="margin: 10px 0 0 0; color: #d1fae5; font-size: 16px;">Le rendez-vous incontournable des professionnels du froid et de la climatisation</p>
+                        </td>
+                    </tr>
 
-        <!-- Main Content -->
-        <div class="email-content">
-            <!-- Welcome Badge -->
-            <div class="badge-container">
-                <div class="welcome-badge">✨ Inscription Confirmée ✨</div>
-            </div>
+                    <!-- Welcome Badge -->
+                    <tr>
+                        <td style="padding: 30px 30px 20px 30px; text-align: center;">
+                            <div style="display: inline-block; background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #ffffff; padding: 12px 30px; border-radius: 25px; font-size: 18px; font-weight: bold;">✨ Inscription Confirmée ✨</div>
+                        </td>
+                    </tr>
 
-            <!-- Greeting -->
-            <h2 class="greeting">
-                Bienvenue, <span class="visitor-name">{{ $visitor->first_name }} {{ $visitor->last_name }}</span> !
-            </h2>
+                    <!-- Greeting -->
+                    <tr>
+                        <td style="padding: 20px 30px; text-align: center;">
+                            <h2 style="margin: 0; color: #1f2937; font-size: 28px; font-weight: bold;">
+                                Bienvenue, <span style="color: #10b981;">{{ $visitor->first_name }} {{ $visitor->last_name }}</span> !
+                            </h2>
+                        </td>
+                    </tr>
 
-            <!-- Message -->
-            <p class="message">
-                Nous sommes ravis de vous compter parmi nos participants ! Votre inscription au <strong>RefrigAir Expo 2027</strong>
-                a été confirmée avec succès. Préparez-vous à vivre une expérience exceptionnelle.
-            </p>
+                    <!-- Message -->
+                    <tr>
+                        <td style="padding: 0 30px 30px 30px; text-align: center; color: #4b5563; font-size: 16px; line-height: 1.6;">
+                            <p style="margin: 0;">Nous sommes ravis de vous compter parmi nos participants ! Votre inscription au <strong style="color: #10b981;">RefrigAir Expo 2027</strong> a été confirmée avec succès.</p>
+                        </td>
+                    </tr>
 
-            <!-- Countdown Timer -->
-            <div class="countdown-section">
-                <div class="countdown-title">⏰ L'événement commence dans :</div>
-                <div class="countdown-timer" id="countdown">
-                    <div class="time-unit">
-                        <span class="time-number" id="days">00</span>
-                        <span class="time-label">Jours</span>
-                    </div>
-                    <div class="time-unit">
-                        <span class="time-number" id="hours">00</span>
-                        <span class="time-label">Heures</span>
-                    </div>
-                    <div class="time-unit">
-                        <span class="time-number" id="minutes">00</span>
-                        <span class="time-label">Minutes</span>
-                    </div>
-                    <div class="time-unit">
-                        <span class="time-number" id="seconds">00</span>
-                        <span class="time-label">Secondes</span>
-                    </div>
-                </div>
-            </div>
+                    <!-- QR Code Section -->
+                    <tr>
+                        <td style="padding: 0 30px 30px 30px;">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%); border-radius: 12px; padding: 30px; text-align: center;">
+                                <tr>
+                                    <td>
+                                        <div style="font-size: 48px; margin-bottom: 15px;">🎫</div>
+                                        <h3 style="margin: 0 0 10px 0; color: #1f2937; font-size: 22px; font-weight: bold;">Votre Badge d'Accès</h3>
+                                        <p style="margin: 0 0 20px 0; color: #6b7280; font-size: 14px;">Présentez ce QR Code à l'entrée pour récupérer votre badge</p>
+                                        
+                                        <div style="background: #ffffff; border: 3px dashed #10b981; border-radius: 8px; padding: 20px; margin: 0 auto; max-width: 350px;">
+                                            <p style="margin: 0 0 10px 0; color: #10b981; font-weight: bold; font-size: 16px;">📎 QR Code en pièce jointe</p>
+                                            <p style="margin: 0; color: #6b7280; font-size: 14px;"><strong>Fichier:</strong> qrcode.png</p>
+                                        </div>
 
-            <!-- QR Code Section -->
-            <div class="qr-section">
-                <div class="qr-icon">🎫</div>
-                <h3 class="qr-title">Votre Badge d'Accès</h3>
-                <p class="qr-subtitle">Présentez ce QR Code à l'entrée pour récupérer votre badge</p>
-                
-                <div class="qr-code-box">
-                    <p class="qr-attached-label">
-                        <strong>Code QR en pièce jointe</strong>
-                    </p>
-                    <p class="qr-attachment-icon">📎</p>
-                    <p class="qr-filename">qrcode.png</p>
-                </div>
+                                        <div style="background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 6px; padding: 15px; margin-top: 20px; text-align: left;">
+                                            <p style="margin: 0; color: #92400e; font-size: 14px;"><strong>⚠️ Important :</strong> Téléchargez et sauvegardez votre QR Code. Vous pouvez l'imprimer ou le présenter directement depuis votre smartphone.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
 
-                <div class="qr-note">
-                    <strong>⚠️ Important :</strong> Téléchargez et sauvegardez votre QR Code. 
-                    Vous pouvez l'imprimer ou le présenter directement depuis votre smartphone.
-                </div>
-            </div>
+                    <!-- Event Details -->
+                    <tr>
+                        <td style="padding: 0 30px 30px 30px;">
+                            <h3 style="margin: 0 0 20px 0; color: #1f2937; font-size: 20px; font-weight: bold; text-align: center;">📅 Détails de l'Événement</h3>
+                            
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td style="padding: 12px 0; border-bottom: 1px solid #e5e7eb;">
+                                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td width="50" style="vertical-align: top; font-size: 24px;">📆</td>
+                                                <td style="vertical-align: top;">
+                                                    <strong style="color: #1f2937; font-size: 14px;">Date</strong><br>
+                                                    <span style="color: #6b7280; font-size: 14px;">Du 16 au 18 Février 2027</span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 12px 0; border-bottom: 1px solid #e5e7eb;">
+                                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td width="50" style="vertical-align: top; font-size: 24px;">⏰</td>
+                                                <td style="vertical-align: top;">
+                                                    <strong style="color: #1f2937; font-size: 14px;">Horaires</strong><br>
+                                                    <span style="color: #6b7280; font-size: 14px;">9h00 - 18h00 (tous les jours)</span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 12px 0; border-bottom: 1px solid #e5e7eb;">
+                                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td width="50" style="vertical-align: top; font-size: 24px;">📍</td>
+                                                <td style="vertical-align: top;">
+                                                    <strong style="color: #1f2937; font-size: 14px;">Lieu</strong><br>
+                                                    <span style="color: #6b7280; font-size: 14px;">OFEC - Office des Foires et Expositions de Casablanca<br>Casablanca, Maroc</span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 12px 0;">
+                                        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td width="50" style="vertical-align: top; font-size: 24px;">👤</td>
+                                                <td style="vertical-align: top;">
+                                                    <strong style="color: #1f2937; font-size: 14px;">Votre Profil</strong><br>
+                                                    <span style="color: #6b7280; font-size: 14px;">{{ $visitor->company_name ?? 'Visiteur Individuel' }}<br>{{ $visitor->email }}</span>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
 
-            <!-- Event Details -->
-            <div class="event-details">
-                <div class="detail-item">
-                    <div class="detail-icon">📅</div>
-                    <div class="detail-content">
-                        <div class="detail-label">Date</div>
-                        <div class="detail-value">Du 16 au 18 Février 2027</div>
-                    </div>
-                </div>
+                    <!-- Tips Section -->
+                    <tr>
+                        <td style="padding: 0 30px 30px 30px;">
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #eff6ff; border-radius: 8px; padding: 20px;">
+                                <tr>
+                                    <td>
+                                        <h4 style="margin: 0 0 15px 0; color: #1f2937; font-size: 18px; font-weight: bold;">💡 Conseils pour votre visite</h4>
+                                        <p style="margin: 8px 0; color: #1f2937; font-size: 14px;"><span style="color: #10b981; font-weight: bold;">✓</span> Arrivez tôt pour éviter les files d'attente</p>
+                                        <p style="margin: 8px 0; color: #1f2937; font-size: 14px;"><span style="color: #10b981; font-weight: bold;">✓</span> Apportez votre smartphone chargé avec le QR Code</p>
+                                        <p style="margin: 8px 0; color: #1f2937; font-size: 14px;"><span style="color: #10b981; font-weight: bold;">✓</span> Consultez le programme en ligne</p>
+                                        <p style="margin: 8px 0; color: #1f2937; font-size: 14px;"><span style="color: #10b981; font-weight: bold;">✓</span> Préparez vos cartes de visite pour le networking</p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
 
-                <div class="detail-item">
-                    <div class="detail-icon">⏰</div>
-                    <div class="detail-content">
-                        <div class="detail-label">Horaires</div>
-                        <div class="detail-value">9h00 - 18h00 (tous les jours)</div>
-                    </div>
-                </div>
+                    <!-- Ce qui vous attend -->
+                    <tr>
+                        <td style="padding: 0 30px 30px 30px;">
+                            <h4 style="margin: 0 0 15px 0; color: #1f2937; font-size: 18px; font-weight: bold; text-align: center;">🎯 Ce qui vous attend</h4>
+                            <p style="margin: 6px 0; color: #4b5563; font-size: 14px;"><span style="color: #10b981;">●</span> Plus de 200 exposants internationaux</p>
+                            <p style="margin: 6px 0; color: #4b5563; font-size: 14px;"><span style="color: #10b981;">●</span> Conférences et démonstrations techniques</p>
+                            <p style="margin: 6px 0; color: #4b5563; font-size: 14px;"><span style="color: #10b981;">●</span> Networking avec les professionnels</p>
+                            <p style="margin: 6px 0; color: #4b5563; font-size: 14px;"><span style="color: #10b981;">●</span> Découverte des dernières innovations</p>
+                            <p style="margin: 6px 0; color: #4b5563; font-size: 14px;"><span style="color: #10b981;">●</span> Espace restauration et détente</p>
+                        </td>
+                    </tr>
 
-                <div class="detail-item">
-                    <div class="detail-icon">📍</div>
-                    <div class="detail-content">
-                        <div class="detail-label">Lieu</div>
-                        <div class="detail-value">
-                            OFEC - Office des Foires et Expositions de Casablanca<br>
-                            <span class="detail-sublabel">Casablanca, Maroc</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="detail-item">
-                    <div class="detail-icon">👤</div>
-                    <div class="detail-content">
-                        <div class="detail-label">Votre Profil</div>
-                        <div class="detail-value">
-                            {{ $visitor->company ?? 'Visiteur Individuel' }}<br>
-                            <span class="detail-sublabel">{{ $visitor->email }}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="action-buttons">
-                <a href="#" class="btn btn-primary" id="downloadQR">
-                    📥 Télécharger le QR Code
-                </a>
-                <a href="#" class="btn btn-secondary" id="addToCalendar">
-                    📅 Ajouter au Calendrier
-                </a>
-            </div>
-
-            <!-- Tips Section -->
-            <div class="tips-section">
-                <div class="tips-title">
-                    💡 Conseils pour votre visite
-                </div>
-                
-                <div class="tip-item">
-                    <div class="tip-number">1</div>
-                    <div class="tip-text">
-                        <strong>Arrivez tôt</strong> pour éviter les files d'attente et profiter pleinement de votre journée.
-                    </div>
-                </div>
-
-                <div class="tip-item">
-                    <div class="tip-number">2</div>
-                    <div class="tip-text">
-                        <strong>Apportez votre smartphone</strong> chargé avec le QR Code pour un accès rapide.
-                    </div>
-                </div>
-
-                <div class="tip-item">
-                    <div class="tip-number">3</div>
-                    <div class="tip-text">
-                        <strong>Consultez le programme</strong> en ligne pour planifier vos visites et conférences.
-                    </div>
-                </div>
-
-                <div class="tip-item">
-                    <div class="tip-number">4</div>
-                    <div class="tip-text">
-                        <strong>Préparez vos cartes de visite</strong> pour faciliter le networking avec les exposants.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Additional Info -->
-            <div class="additional-info">
-                <h4 class="additional-info-title">🎯 Ce qui vous attend :</h4>
-                <ul class="additional-info-list">
-                    <li>Plus de 200 exposants internationaux</li>
-                    <li>Conférences et démonstrations techniques</li>
-                    <li>Networking avec les professionnels du secteur</li>
-                    <li>Découverte des dernières innovations</li>
-                    <li>Espace restauration et détente</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <div class="email-footer">
-            <div class="footer-logo">RefrigAir Expo 2027</div>
-            <div class="footer-text">
-                Le salon international du froid, de la climatisation et des technologies associées
-            </div>
-
-            <div class="social-links">
-                <a href="#" class="social-link" title="Facebook">f</a>
-                <a href="#" class="social-link" title="Twitter">𝕏</a>
-                <a href="#" class="social-link" title="LinkedIn">in</a>
-                <a href="#" class="social-link" title="Instagram">📷</a>
-            </div>
-
-            <div class="footer-contact">
-                <p class="footer-contact-title">
-                    <strong>Besoin d'aide ?</strong>
-                </p>
-                <p class="footer-contact-details">
-                    📧 Email : <a href="mailto:contact@refrigairexpo.com">contact@refrigairexpo.com</a><br>
-                    📞 Téléphone : +212 522 XXX XXX<br>
-                    🌐 Web : <a href="https://refrigairexpo.com">www.refrigairexpo.com</a>
-                </p>
-                <p class="footer-copyright">
-                    © {{ date('Y') }} RefrigAir Expo. Tous droits réservés.<br>
-                    Cet email a été envoyé automatiquement, merci de ne pas y répondre.
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <script src="{{ asset('js/visitor-welcome.js') }}"></script>
+                    <!-- Footer -->
+                    <tr>
+                        <td style="background: #1f2937; padding: 30px; text-align: center;">
+                            <h3 style="margin: 0 0 10px 0; color: #ffffff; font-size: 20px; font-weight: bold;">RefrigAir Expo 2027</h3>
+                            <p style="margin: 0 0 20px 0; color: #9ca3af; font-size: 14px;">Le salon international du froid, de la climatisation et des technologies associées</p>
+                            <p style="margin: 0; color: #d1d5db; font-size: 14px; line-height: 1.8;">
+                                <strong style="color: #ffffff;">Besoin d'aide ?</strong><br>
+                                📧 <a href="mailto:expo@smart-events.ma" style="color: #10b981; text-decoration: none;">expo@smart-events.ma</a><br>
+                                📞 +212 522 XXX XXX<br>
+                                🌐 <a href="https://smart-events.ma" style="color: #10b981; text-decoration: none;">www.smart-events.ma</a>
+                            </p>
+                            <p style="margin: 20px 0 0 0; padding-top: 20px; border-top: 1px solid #374151; color: #6b7280; font-size: 12px;">
+                                © {{ date('Y') }} RefrigAir Expo. Tous droits réservés.<br>
+                                Cet email a été envoyé automatiquement, merci de ne pas y répondre.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
 </body>
 </html>

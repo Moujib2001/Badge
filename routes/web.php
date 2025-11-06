@@ -7,13 +7,13 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes - RefrigAir Expo 2026
+| Web Routes - RefrigAir Expo 2027
 |--------------------------------------------------------------------------
 */
 
 // Page d'accueil - Redirect vers inscription
 Route::get('/', function () {
-    return redirect()->route('visitors.create');
+    return redirect('/visiteurs/inscription');
 });
 
 // ===== ROUTES PUBLIQUES - VISITEURS =====
@@ -35,12 +35,12 @@ Route::get('/kiosk', function () {
     return view('kiosk.scanner');
 })->name('kiosk.scanner');
 
-// ===== BADGE PRINTING (Public pour la borne) =====
+// ===== BADGE PRINTING - PUBLIC ROUTES =====
 Route::prefix('badge')->name('badges.')->group(function () {
     // Print badge - API endpoint pour la borne
     Route::post('/imprimer', [BadgePrintController::class, 'print'])->name('print');
     
-    // Test printer (peut être protégé si besoin)
+    // Test printer (public)
     Route::get('/test', [BadgePrintController::class, 'testPrint'])->name('test');
 });
 
@@ -58,7 +58,7 @@ Route::middleware(['auth'])->group(function () {
     });
     
     // Badge management (Admin only)
-    Route::prefix('badge')->name('badges.')->group(function () {
+    Route::prefix('admin/badge')->name('badges.admin.')->group(function () {
         // Preview badge
         Route::get('/apercu/{visitor}', [BadgePrintController::class, 'preview'])->name('preview');
         

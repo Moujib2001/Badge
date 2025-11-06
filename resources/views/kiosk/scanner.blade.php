@@ -8,53 +8,36 @@
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <style>
-        /* Fullscreen kiosk mode */
         html, body {
             height: 100%;
             overflow: hidden;
             touch-action: manipulation;
         }
 
-        /* Animations */
         @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes pulse {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.5;
-            }
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
         }
 
         @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+            to { transform: rotate(360deg); }
         }
 
-        .animate-slide-in {
-            animation: slideIn 0.5s ease-out;
+        @keyframes checkmark {
+            0% { stroke-dashoffset: 100; }
+            100% { stroke-dashoffset: 0; }
         }
 
-        .animate-pulse {
-            animation: pulse 2s ease-in-out infinite;
-        }
+        .animate-slide-in { animation: slideIn 0.5s ease-out; }
+        .animate-pulse { animation: pulse 2s ease-in-out infinite; }
+        .animate-spin { animation: spin 1s linear infinite; }
+        .checkmark { stroke-dasharray: 100; animation: checkmark 0.8s ease-out forwards; }
 
-        .animate-spin {
-            animation: spin 1s linear infinite;
-        }
-
-        /* Scanner styles */
         #reader {
             border: 3px dashed #0c8854;
             border-radius: 15px;
@@ -65,7 +48,6 @@
             border-radius: 12px;
         }
 
-        /* Printing animation */
         .printing-overlay {
             position: fixed;
             top: 0;
@@ -79,19 +61,19 @@
             z-index: 9999;
         }
 
-        /* Success checkmark animation */
-        @keyframes checkmark {
-            0% {
-                stroke-dashoffset: 100;
-            }
-            100% {
-                stroke-dashoffset: 0;
-            }
+        .qr-display {
+            width: 200px;
+            height: 200px;
+            padding: 10px;
+            background: white;
+            border: 3px solid #10b981;
+            border-radius: 10px;
+            margin: 20px auto;
         }
 
-        .checkmark {
-            stroke-dasharray: 100;
-            animation: checkmark 0.8s ease-out forwards;
+        .qr-display img {
+            width: 100%;
+            height: 100%;
         }
     </style>
 </head>
@@ -127,29 +109,10 @@
                             </p>
                         </div>
                         
-                        <!-- Scanner Zone -->
                         <div id="reader" class="flex-1 mb-6"></div>
                         
-                        <!-- Scanner Status -->
                         <div id="scanner-status" class="text-center p-4 bg-green-50 rounded-lg border-2 border-green-200">
-                            <p class="text-green-700 font-semibold text-lg">
-                                ✓ Scanner prêt
-                            </p>
-                        </div>
-
-                        <!-- Manual Entry (hidden by default) -->
-                        <div id="manual-entry" class="mt-4 hidden">
-                            <button onclick="toggleManualEntry()" class="w-full bg-gray-200 text-gray-700 py-3 rounded-lg hover:bg-gray-300 transition text-lg">
-                                Ou saisir manuellement
-                            </button>
-                            <div id="manual-input" class="hidden mt-4">
-                                <input type="text" id="manual-code" placeholder="Entrez le code QR" 
-                                       class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg text-lg">
-                                <button onclick="verifyManualCode()" 
-                                        class="w-full mt-2 bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition text-lg">
-                                    Valider
-                                </button>
-                            </div>
+                            <p class="text-green-700 font-semibold text-lg">✓ Scanner prêt</p>
                         </div>
                     </div>
 
@@ -169,8 +132,7 @@
                         </div>
 
                         <!-- Visitor Info -->
-                        <div id="visitor-info" class="hidden flex-1 animate-slide-in">
-                            <!-- Avatar -->
+                        <div id="visitor-info" class="hidden flex-1 animate-slide-in overflow-y-auto">
                             <div class="text-center mb-6">
                                 <div class="w-32 h-32 bg-gradient-to-br from-green-400 to-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center shadow-lg">
                                     <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -181,7 +143,6 @@
                                 <p id="visitor-company" class="text-xl text-gray-600"></p>
                             </div>
                             
-                            <!-- Details -->
                             <div class="space-y-4 mb-6">
                                 <div class="bg-gray-50 p-4 rounded-lg">
                                     <p class="text-sm text-gray-500 mb-1">Position</p>
@@ -193,10 +154,16 @@
                                 </div>
                             </div>
 
-                            <!-- Status -->
+                            <!-- QR Code Display -->
+                            <div class="text-center mb-6">
+                                <p class="text-sm text-gray-600 mb-3 font-semibold">Votre QR Code d'accès</p>
+                                <div class="qr-display mx-auto">
+                                    <img id="visitor-qr-code" src="" alt="QR Code">
+                                </div>
+                            </div>
+
                             <div id="checkin-status" class="mb-6"></div>
 
-                            <!-- Print Status -->
                             <div id="print-status" class="hidden mb-4 p-4 bg-blue-50 border-2 border-blue-200 rounded-lg text-center">
                                 <div class="flex items-center justify-center">
                                     <svg class="animate-spin h-8 w-8 text-blue-600 mr-3" fill="none" viewBox="0 0 24 24">
@@ -207,10 +174,9 @@
                                 </div>
                             </div>
 
-                            <!-- Actions -->
                             <div class="space-y-3">
                                 <button onclick="printBadge()" id="print-btn"
-                                        class="w-full bg-green-600 text-white py-4 rounded-lg hover:bg-green-700 transition text-xl font-semibold shadow-lg">
+                                        class="w-full bg-green-600 text-white py-4 rounded-lg hover:bg-green-700 transition text-xl font-semibold shadow-lg disabled:bg-gray-400 disabled:cursor-not-allowed">
                                     🖨️ Imprimer le Badge
                                 </button>
                                 <button onclick="resetScanner()" 
@@ -274,40 +240,30 @@
         let scanCount = 0;
         let printCount = 0;
 
-        // Initialize scanner
         function initScanner() {
             html5QrcodeScanner = new Html5QrcodeScanner(
                 "reader", 
-                { 
-                    fps: 10, 
-                    qrbox: { width: 300, height: 300 },
-                    aspectRatio: 1.0
-                },
+                { fps: 10, qrbox: { width: 300, height: 300 }, aspectRatio: 1.0 },
                 false
             );
-            
             html5QrcodeScanner.render(onScanSuccess, onScanError);
         }
 
-        // Scan success
         function onScanSuccess(decodedText) {
             console.log(`QR Code scanné: ${decodedText}`);
             html5QrcodeScanner.pause();
-            verifyAndPrint(decodedText);
+            verifyAndDisplay(decodedText);
         }
 
-        // Scan error (ignore)
         function onScanError(error) {
             // Silently ignore
         }
 
-        // Verify and auto-print
-        async function verifyAndPrint(qrCode) {
+        async function verifyAndDisplay(qrCode) {
             try {
                 updateScannerStatus('Vérification...', 'blue');
 
-                // First verify the QR code
-                const verifyResponse = await fetch('{{ route("visitors.verify") }}', {
+                const verifyResponse = await fetch('/verifier-qr', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -321,12 +277,9 @@
                 if (verifyData.success) {
                     scanCount++;
                     updateStats();
-                    displayVisitor(verifyData.visitor);
-
-                    // Auto-print badge after 1 second
-                    setTimeout(() => {
-                        autoPrintBadge(qrCode);
-                    }, 1000);
+                    localStorage.setItem('lastQrCode', qrCode);
+                    displayVisitor(verifyData.visitor, qrCode);
+                    updateScannerStatus('✓ Scan réussi', 'green');
                 } else {
                     showError();
                 }
@@ -336,14 +289,8 @@
             }
         }
 
-        // Display visitor info
-        function displayVisitor(visitor) {
+        async function displayVisitor(visitor, qrCode) {
             currentVisitor = visitor;
-
-            // Store QR code for manual print
-            if (visitor.qr_code) {
-                localStorage.setItem('lastQrCode', visitor.qr_code);
-            }
 
             document.getElementById('idle-state').classList.add('hidden');
             document.getElementById('error-state').classList.add('hidden');
@@ -353,6 +300,8 @@
             document.getElementById('visitor-company').textContent = visitor.company_name;
             document.getElementById('visitor-position').textContent = visitor.position;
             document.getElementById('visitor-type').textContent = visitor.visitor_type;
+
+            await generateAndDisplayQRCode(qrCode);
 
             const statusDiv = document.getElementById('checkin-status');
             statusDiv.innerHTML = `
@@ -365,18 +314,32 @@
                 </div>
             `;
 
-            updateScannerStatus('✓ Scan réussi', 'green');
+            document.getElementById('print-btn').disabled = false;
         }
 
-        // Auto-print badge
-        async function autoPrintBadge(qrCode) {
+        async function generateAndDisplayQRCode(qrCode) {
+            try {
+                const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrCode)}`;
+                document.getElementById('visitor-qr-code').src = qrCodeUrl;
+            } catch (error) {
+                console.error('Erreur génération QR code:', error);
+            }
+        }
+
+        async function printBadge() {
+            const qrCode = localStorage.getItem('lastQrCode');
+            
+            if (!qrCode) {
+                alert('Erreur: Aucun QR code trouvé');
+                return;
+            }
+
             document.getElementById('printing-overlay').classList.remove('hidden');
             document.getElementById('print-status').classList.remove('hidden');
             document.getElementById('print-btn').disabled = true;
 
             try {
-                // Call print API
-                const printResponse = await fetch('{{ route("badges.print") }}', {
+                const printResponse = await fetch('/imprimer-badge', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -393,12 +356,9 @@
 
                     document.getElementById('printing-overlay').classList.add('hidden');
                     document.getElementById('print-status').classList.add('hidden');
-                    document.getElementById('print-btn').disabled = false;
 
-                    // Show success message
                     showPrintSuccess();
 
-                    // Auto-reset after 5 seconds
                     setTimeout(() => {
                         resetScanner();
                     }, 5000);
@@ -410,22 +370,11 @@
                 document.getElementById('printing-overlay').classList.add('hidden');
                 document.getElementById('print-status').classList.add('hidden');
                 document.getElementById('print-btn').disabled = false;
-
-                // Show error but still allow manual retry
+                
                 alert('Erreur lors de l\'impression: ' + error.message);
             }
         }
 
-        // Print badge manually
-        function printBadge() {
-            // Get QR code from the last scanned visitor
-            const lastQrCode = localStorage.getItem('lastQrCode');
-            if (lastQrCode) {
-                autoPrintBadge(lastQrCode);
-            }
-        }
-
-        // Show print success
         function showPrintSuccess() {
             const statusDiv = document.getElementById('print-status');
             statusDiv.classList.remove('hidden', 'bg-blue-50', 'border-blue-200');
@@ -440,7 +389,6 @@
             `;
         }
 
-        // Show error
         function showError() {
             document.getElementById('idle-state').classList.add('hidden');
             document.getElementById('visitor-info').classList.add('hidden');
@@ -448,12 +396,13 @@
             updateScannerStatus('✗ Code invalide', 'red');
         }
 
-        // Reset scanner
         function resetScanner() {
             currentVisitor = null;
+            localStorage.removeItem('lastQrCode');
             document.getElementById('visitor-info').classList.add('hidden');
             document.getElementById('error-state').classList.add('hidden');
             document.getElementById('idle-state').classList.remove('hidden');
+            document.getElementById('print-btn').disabled = false;
             updateScannerStatus('✓ Scanner prêt', 'green');
             
             if (html5QrcodeScanner) {
@@ -461,7 +410,6 @@
             }
         }
 
-        // Update scanner status
         function updateScannerStatus(message, color) {
             const statusDiv = document.getElementById('scanner-status');
             const colors = {
@@ -474,13 +422,11 @@
             statusDiv.innerHTML = `<p class="font-semibold text-lg">${message}</p>`;
         }
 
-        // Update stats
         function updateStats() {
             document.getElementById('total-scans').textContent = scanCount;
             document.getElementById('total-prints').textContent = printCount;
         }
 
-        // Update clock
         function updateClock() {
             const now = new Date();
             document.getElementById('current-time').textContent = now.toLocaleTimeString('fr-FR');
@@ -492,18 +438,18 @@
             });
         }
 
-        // Initialize
         window.addEventListener('load', () => {
             initScanner();
             updateClock();
             setInterval(updateClock, 1000);
         });
 
-        // Prevent screen sleep
         let wakeLock = null;
         if ('wakeLock' in navigator) {
             navigator.wakeLock.request('screen').then(lock => {
                 wakeLock = lock;
+            }).catch(err => {
+                console.log('Wake lock error:', err);
             });
         }
     </script>
